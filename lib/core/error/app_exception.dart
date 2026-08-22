@@ -18,3 +18,7 @@ class ServerException extends AppException {
 class UnauthorizedException extends AppException {
   const UnauthorizedException([super.message = 'Sesi berakhir. Silakan masuk lagi.']);
 }
+
+class AuthException extends AppException {
+  const AuthException([super.message = 'Username atau password salah.']);
+}
