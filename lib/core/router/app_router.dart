@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -7,11 +7,15 @@ import '../../presentation/auth/auth_state.dart';
 import '../../presentation/auth/login_page.dart';
 import '../../presentation/auth/splash_page.dart';
 import '../../presentation/home/home_page.dart';
+import '../../presentation/product_detail/product_detail_page.dart';
 
 abstract final class AppRoutes {
   static const splash = '/splash';
   static const login = '/login';
   static const home = '/home';
+  static const productDetail = '/products/:id';
+
+  static String productDetailLocation(int id) => '/products/$id';
 }
 
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -51,6 +55,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.home,
         builder: (context, state) => const HomePage(),
+      ),
+      GoRoute(
+        path: AppRoutes.productDetail,
+        builder: (context, state) {
+          final id = int.tryParse(state.pathParameters['id'] ?? '');
+          if (id == null) {
+            return const Scaffold(
+              body: Center(child: Text('Produk tidak valid.')),
+            );
+          }
+          return ProductDetailPage(productId: id);
+        },
       ),
     ],
   );

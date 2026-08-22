@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../data/auth/auth_models.dart';
 import '../auth/auth_notifier.dart';
@@ -123,7 +124,11 @@ class HomePage extends ConsumerWidget {
       SliverList.builder(
         itemCount: catalog.products.length,
         itemBuilder: (context, index) {
-          return ProductCard(product: catalog.products[index]);
+          return ProductCard(
+            product: catalog.products[index],
+            onTap: () =>
+                context.push('/products/${catalog.products[index].id}'),
+          );
         },
       ),
       if (catalog.loadMoreError != null)
@@ -175,8 +180,9 @@ class _ProfileHeader extends ConsumerWidget {
             children: [
               CircleAvatar(
                 radius: 24,
-                backgroundImage:
-                    user.image != null ? NetworkImage(user.image!) : null,
+                backgroundImage: user.image != null
+                    ? NetworkImage(user.image!)
+                    : null,
                 child: user.image == null
                     ? Text(user.username.characters.first.toUpperCase())
                     : null,
