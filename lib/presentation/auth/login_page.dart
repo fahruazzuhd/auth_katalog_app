@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/theme/theme_mode_button.dart';
 import 'auth_notifier.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
@@ -40,6 +41,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     final theme = Theme.of(context);
 
     return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        actions: const [ThemeModeButton()],
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/theme/theme_mode_button.dart';
 import '../../core/utils/currency_format.dart';
 import '../../data/catalog/product_models.dart';
 import '../home/home_status_views.dart';
@@ -16,7 +17,10 @@ class ProductDetailPage extends ConsumerWidget {
     final detail = ref.watch(productDetailProvider(productId));
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Detail produk')),
+      appBar: AppBar(
+        title: const Text('Detail produk'),
+        actions: const [ThemeModeButton()],
+      ),
       body: detail.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => ErrorRetryView(

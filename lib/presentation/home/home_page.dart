@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/theme/theme_mode_button.dart';
 import '../../data/auth/auth_models.dart';
 import '../auth/auth_notifier.dart';
 import 'catalog_notifier.dart';
@@ -55,6 +56,7 @@ class HomePage extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Home'),
         actions: [
+          const ThemeModeButton(),
           IconButton(
             tooltip: 'Keluar',
             onPressed: () => _confirmLogout(context, ref),
