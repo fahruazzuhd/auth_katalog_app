@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/auth/auth_models.dart';
 import '../auth/auth_notifier.dart';
 import 'catalog_notifier.dart';
+import 'catalog_search_bar.dart';
 import 'catalog_state.dart';
 import 'home_status_views.dart';
 import 'product_card.dart';
@@ -73,6 +74,7 @@ class HomePage extends ConsumerWidget {
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
               SliverToBoxAdapter(child: _ProfileHeader(profile: profile)),
+              const SliverToBoxAdapter(child: CatalogSearchBar()),
               ..._catalogSlivers(ref, catalog),
             ],
           ),
@@ -108,7 +110,9 @@ class HomePage extends ConsumerWidget {
         SliverFillRemaining(
           hasScrollBody: false,
           child: EmptyView(
-            message: 'Tidak ada produk.',
+            message: catalog.query.isEmpty
+                ? 'Tidak ada produk.'
+                : 'Tidak ada hasil untuk "${catalog.query}".',
             onRetry: () => ref.read(catalogProvider.notifier).loadInitial(),
           ),
         ),

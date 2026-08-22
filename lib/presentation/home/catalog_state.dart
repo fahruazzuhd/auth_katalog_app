@@ -8,6 +8,7 @@ class CatalogState {
     this.isLoadingMore = false,
     this.errorMessage,
     this.loadMoreError,
+    this.query = '',
   });
 
   final List<Product> products;
@@ -16,6 +17,7 @@ class CatalogState {
   final bool isLoadingMore;
   final String? errorMessage;
   final String? loadMoreError;
+  final String query;
 
   bool get hasMore => products.length < total;
 
@@ -29,6 +31,7 @@ class CatalogState {
     bool? isLoadingMore,
     String? errorMessage,
     String? loadMoreError,
+    String? query,
     bool clearError = false,
     bool clearLoadMoreError = false,
   }) {
@@ -40,6 +43,7 @@ class CatalogState {
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
       loadMoreError:
           clearLoadMoreError ? null : (loadMoreError ?? this.loadMoreError),
+      query: query ?? this.query,
     );
   }
 }
