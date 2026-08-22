@@ -8,11 +8,15 @@ sealed class AppException implements Exception {
 }
 
 class NetworkException extends AppException {
-  const NetworkException([super.message = 'Tidak ada koneksi internet.']);
+  const NetworkException([
+    super.message = 'Periksa Wi-Fi atau data seluler, lalu coba lagi.',
+  ]);
 }
 
 class ServerException extends AppException {
-  const ServerException([super.message = 'Server sedang bermasalah.']);
+  const ServerException([
+    super.message = 'Coba lagi beberapa saat. Kalau berlanjut, server mungkin down.',
+  ]);
 }
 
 class UnauthorizedException extends AppException {

@@ -12,9 +12,14 @@ Never throwMappedDioError(DioException error) {
     case DioExceptionType.badResponse:
       throw _fromStatus(error);
     case DioExceptionType.cancel:
+      throw const ServerException('Permintaan dibatalkan.');
     case DioExceptionType.badCertificate:
+      throw const ServerException();
     case DioExceptionType.unknown:
     case DioExceptionType.transformTimeout:
+      if (_looksOffline(error)) {
+        throw const NetworkException();
+      }
       throw const ServerException();
   }
 }
@@ -31,7 +36,23 @@ AppException _fromStatus(DioException error) {
   if (status == 400) {
     return AuthException(message ?? 'Username atau password salah.');
   }
+  if (status != null && status >= 500) {
+    return const ServerException();
+  }
   return ServerException(message ?? 'Server sedang bermasalah.');
+}
+
+bool _looksOffline(DioException error) {
+  if (error.response != null) return false;
+  final blob = '${error.message} ${error.error}'.toLowerCase();
+  return blob.contains('socketexception') ||
+      blob.contains('failed host lookup') ||
+      blob.contains('network is unreachable') ||
+      blob.contains('connection failed') ||
+      blob.contains('connection reset') ||
+      blob.contains('software caused connection abort') ||
+      blob.contains('nodename nor servname') ||
+      blob.contains('os error');
 }
 
 String? _messageOf(dynamic data) {

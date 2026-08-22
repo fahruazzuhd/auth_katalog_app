@@ -101,7 +101,7 @@ class HomePage extends ConsumerWidget {
         SliverFillRemaining(
           hasScrollBody: false,
           child: ErrorRetryView(
-            message: catalog.errorMessage!,
+            error: catalog.failure,
             onRetry: () => ref.read(catalogProvider.notifier).loadInitial(),
           ),
         ),
@@ -136,7 +136,7 @@ class HomePage extends ConsumerWidget {
       if (catalog.loadMoreError != null)
         SliverToBoxAdapter(
           child: ErrorRetryView(
-            message: catalog.loadMoreError!,
+            error: catalog.loadMoreFailure,
             onRetry: () => ref.read(catalogProvider.notifier).loadMore(),
           ),
         )
@@ -170,7 +170,7 @@ class _ProfileHeader extends ConsumerWidget {
           child: Center(child: CircularProgressIndicator()),
         ),
         error: (error, _) => ErrorRetryView(
-          message: error.toString(),
+          error: error,
           onRetry: () => ref.read(profileProvider.notifier).reload(),
         ),
         data: (user) {

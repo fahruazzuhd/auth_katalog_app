@@ -46,11 +46,11 @@ class CatalogNotifier extends Notifier<CatalogState> {
       );
     } on AppException catch (error) {
       if (id != _requestId) return;
-      state = CatalogState(errorMessage: error.message, query: nextQuery);
+      state = CatalogState(failure: error, query: nextQuery);
     } catch (_) {
       if (id != _requestId) return;
       state = CatalogState(
-        errorMessage: 'Katalog gagal dimuat.',
+        failure: const ServerException(),
         query: nextQuery,
       );
     }
@@ -73,7 +73,7 @@ class CatalogNotifier extends Notifier<CatalogState> {
         products: state.products,
         total: state.total,
         query: query,
-        errorMessage: error.message,
+        failure: error,
       );
     } catch (_) {
       if (id != _requestId) return;
@@ -81,7 +81,7 @@ class CatalogNotifier extends Notifier<CatalogState> {
         products: state.products,
         total: state.total,
         query: query,
-        errorMessage: 'Katalog gagal dimuat.',
+        failure: const ServerException(),
       );
     }
   }
@@ -90,8 +90,8 @@ class CatalogNotifier extends Notifier<CatalogState> {
     if (state.isLoading ||
         state.isLoadingMore ||
         !state.hasMore ||
-        state.errorMessage != null ||
-        state.loadMoreError != null) {
+        state.failure != null ||
+        state.loadMoreFailure != null) {
       return;
     }
 
@@ -113,13 +113,13 @@ class CatalogNotifier extends Notifier<CatalogState> {
       if (id != _requestId) return;
       state = state.copyWith(
         isLoadingMore: false,
-        loadMoreError: error.message,
+        loadMoreFailure: error,
       );
     } catch (_) {
       if (id != _requestId) return;
       state = state.copyWith(
         isLoadingMore: false,
-        loadMoreError: 'Gagal memuat produk berikutnya.',
+        loadMoreFailure: const ServerException(),
       );
     }
   }

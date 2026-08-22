@@ -1,3 +1,4 @@
+import '../../core/error/app_exception.dart';
 import '../../data/catalog/product_models.dart';
 
 class CatalogState {
@@ -6,8 +7,8 @@ class CatalogState {
     this.total = 0,
     this.isLoading = false,
     this.isLoadingMore = false,
-    this.errorMessage,
-    this.loadMoreError,
+    this.failure,
+    this.loadMoreFailure,
     this.query = '',
   });
 
@@ -15,22 +16,25 @@ class CatalogState {
   final int total;
   final bool isLoading;
   final bool isLoadingMore;
-  final String? errorMessage;
-  final String? loadMoreError;
+  final AppException? failure;
+  final AppException? loadMoreFailure;
   final String query;
+
+  String? get errorMessage => failure?.message;
+
+  String? get loadMoreError => loadMoreFailure?.message;
 
   bool get hasMore => products.length < total;
 
-  bool get isEmpty =>
-      !isLoading && errorMessage == null && products.isEmpty;
+  bool get isEmpty => !isLoading && failure == null && products.isEmpty;
 
   CatalogState copyWith({
     List<Product>? products,
     int? total,
     bool? isLoading,
     bool? isLoadingMore,
-    String? errorMessage,
-    String? loadMoreError,
+    AppException? failure,
+    AppException? loadMoreFailure,
     String? query,
     bool clearError = false,
     bool clearLoadMoreError = false,
@@ -40,9 +44,9 @@ class CatalogState {
       total: total ?? this.total,
       isLoading: isLoading ?? this.isLoading,
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
-      errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
-      loadMoreError:
-          clearLoadMoreError ? null : (loadMoreError ?? this.loadMoreError),
+      failure: clearError ? null : (failure ?? this.failure),
+      loadMoreFailure:
+          clearLoadMoreError ? null : (loadMoreFailure ?? this.loadMoreFailure),
       query: query ?? this.query,
     );
   }

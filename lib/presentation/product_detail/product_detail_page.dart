@@ -24,7 +24,7 @@ class ProductDetailPage extends ConsumerWidget {
       body: detail.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => ErrorRetryView(
-          message: error.toString(),
+          error: error,
           onRetry: () =>
               ref.read(productDetailProvider(productId).notifier).reload(),
         ),
