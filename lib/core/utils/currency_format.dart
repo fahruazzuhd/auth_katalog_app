@@ -1,12 +1,8 @@
 import 'package:intl/intl.dart';
 
 abstract final class CurrencyFormat {
-  static final NumberFormat _idr = NumberFormat.currency(
-    locale: 'id_ID',
-    symbol: 'Rp',
-    decimalDigits: 0,
-  );
+  static final NumberFormat _idr = NumberFormat.decimalPattern('id_ID');
 
-  /// e.g. 1250000 → `Rp1.250.000` (tabular-friendly via the caller’s text style).
-  static String rupiah(num amount) => _idr.format(amount);
+  /// e.g. 1250000 → `Rp1.250.000`
+  static String rupiah(num amount) => 'Rp${_idr.format(amount.round())}';
 }
