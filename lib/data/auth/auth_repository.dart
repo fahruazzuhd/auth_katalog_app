@@ -24,10 +24,7 @@ abstract class AuthRepository {
 }
 
 class AuthRepositoryImpl implements AuthRepository {
-  AuthRepositoryImpl({
-    required this.dio,
-    required this.tokenStore,
-  });
+  AuthRepositoryImpl({required this.dio, required this.tokenStore});
 
   final Dio dio;
   final TokenStore tokenStore;
@@ -88,10 +85,7 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<UserProfile> fetchMe() async {
     try {
-      final response = await dio.get<Map<String, dynamic>>(
-        ApiConstants.me,
-        options: Options(headers: await _bearerHeaders()),
-      );
+      final response = await dio.get<Map<String, dynamic>>(ApiConstants.me);
       final body = response.data;
       if (body == null) {
         throw const ServerException('Profil gagal dimuat.');
@@ -107,14 +101,6 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<void> clearSession() => tokenStore.clear();
-
-  Future<Map<String, String>> _bearerHeaders() async {
-    final access = await tokenStore.readAccessToken();
-    if (access == null || access.isEmpty) {
-      throw const UnauthorizedException();
-    }
-    return {'Authorization': 'Bearer $access'};
-  }
 }
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {

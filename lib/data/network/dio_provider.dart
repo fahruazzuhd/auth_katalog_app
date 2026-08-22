@@ -2,9 +2,12 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/api_constants.dart';
+import '../auth/session_expired.dart';
+import '../auth/token_store.dart';
+import 'auth_interceptor.dart';
 
 final dioProvider = Provider<Dio>((ref) {
-  return Dio(
+  final dio = Dio(
     BaseOptions(
       baseUrl: ApiConstants.baseUrl,
       connectTimeout: const Duration(seconds: 20),
@@ -15,4 +18,16 @@ final dioProvider = Provider<Dio>((ref) {
       },
     ),
   );
+
+  dio.interceptors.add(
+    AuthInterceptor(
+      tokenStore: ref.watch(tokenStoreProvider),
+      dio: dio,
+      onRefreshFailed: () {
+        ref.read(sessionExpiredTickProvider.notifier).state++;
+      },
+    ),
+  );
+
+  return dio;
 });

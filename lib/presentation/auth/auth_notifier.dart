@@ -2,11 +2,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/error/app_exception.dart';
 import '../../data/auth/auth_repository.dart';
+import '../../data/auth/session_expired.dart';
 import 'auth_state.dart';
 
 class AuthNotifier extends Notifier<AuthState> {
   @override
   AuthState build() {
+    ref.listen<int>(sessionExpiredTickProvider, (previous, next) {
+      if (previous != next) {
+        state = const AuthState(status: AuthStatus.unauthenticated);
+      }
+    });
     _restoreSession();
     return const AuthState(status: AuthStatus.unknown);
   }
@@ -24,20 +30,13 @@ class AuthNotifier extends Notifier<AuthState> {
     required String username,
     required String password,
   }) async {
-    state = state.copyWith(
-      isSubmitting: true,
-      clearError: true,
-    );
+    state = state.copyWith(isSubmitting: true, clearError: true);
 
     try {
-      final profile = await ref.read(authRepositoryProvider).login(
-            username: username,
-            password: password,
-          );
-      state = AuthState(
-        status: AuthStatus.authenticated,
-        profile: profile,
-      );
+      final profile = await ref
+          .read(authRepositoryProvider)
+          .login(username: username, password: password);
+      state = AuthState(status: AuthStatus.authenticated, profile: profile);
     } on AppException catch (error) {
       state = AuthState(
         status: AuthStatus.unauthenticated,
@@ -57,4 +56,6 @@ class AuthNotifier extends Notifier<AuthState> {
   }
 }
 
-final authProvider = NotifierProvider<AuthNotifier, AuthState>(AuthNotifier.new);
+final authProvider = NotifierProvider<AuthNotifier, AuthState>(
+  AuthNotifier.new,
+);
